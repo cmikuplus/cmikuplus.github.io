@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Об устройстве — Material You</title>
+  <!-- Шрифт Roboto и иконки Material Symbols -->
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    /* Палитра Material Design 3 (Светлая тема по умолчанию) */
+    :root {
+      --md-sys-color-background: #FEF7FF;
+      --md-sys-color-on-background: #1D1B20;
+      --md-sys-color-surface-container: #F3EDF7;
+      --md-sys-color-surface-container-high: #ECE6F0;
+      --md-sys-color-primary: #6750A4;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #EADDFF;
+      --md-sys-color-on-primary-container: #21005D;
+      --md-sys-color-secondary-container: #E8DEF8;
+      --md-sys-color-on-secondary-container: #1D192B;
+      --md-sys-color-outline-variant: #CAC4D0;
+      --md-sys-color-on-surface-variant: #49454F;
+    }
+
+    /* Темная тема Material Design 3 */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --md-sys-color-background: #141218;
+        --md-sys-color-on-background: #E6E0E9;
+        --md-sys-color-surface-container: #211F26;
+        --md-sys-color-surface-container-high: #2B2930;
+        --md-sys-color-primary: #D0BCFF;
+        --md-sys-color-on-primary: #381E72;
+        --md-sys-color-primary-container: #4F378B;
+        --md-sys-color-on-primary-container: #EADDFF;
+        --md-sys-color-secondary-container: #4A4458;
+        --md-sys-color-on-secondary-container: #E8DEF8;
+        --md-sys-color-outline-variant: #49454F;
+        --md-sys-color-on-surface-variant: #CAC4D0;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Заголовок (Large Top App Bar стиль) */
+    header {
+      padding: 16px 8px 8px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 40px;
+      letter-spacing: 0;
+    }
+
+    header p {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Главная карточка с акцентом */
+    .hero-card {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: 28px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-icon {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .hero-info h2 {
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .hero-info p {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    /* Группа настроек / характеристик (M3 Card) */
+    .card {
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: 24px;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-text {
+      flex-grow: 1;
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-background);
+    }
+
+    .item-subtitle {
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Кнопка M3 Filled Button */
+    .btn {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border: none;
+      border-radius: 100px;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: flex-end;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Об устройстве</h1>
+      <p>Системная информация и параметры</p>
+    </header>
+
+    <!-- Верхняя акцентная карточка -->
+    <div class="hero-card">
+      <div class="hero-icon">
+        <span class="material-symbols-rounded" id="device-type-icon">devices</span>
+      </div>
+      <div class="hero-info">
+        <h2 id="os-name">Определение ОС...</h2>
+        <p id="browser-name">Определение браузера...</p>
+      </div>
+    </div>
+
+    <!-- Карточка с деталями -->
+    <div class="card">
+      <div class="list-item">
+        <div class="item-icon"><span class="material-symbols-rounded">screenshot_monitor</span></div>
+        <div class="item-text">
+          <div class="item-title">Экран</div>
+          <div class="item-subtitle" id="screen-info">—</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="item-icon"><span class="material-symbols-rounded">memory</span></div>
+        <div class="item-text">
+          <div class="item-title">Процессор и память</div>
+          <div class="item-subtitle" id="hardware-info">—</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="item-icon"><span class="material-symbols-rounded">battery_charging_full</span></div>
+        <div class="item-text">
+          <div class="item-title">Батарея</div>
+          <div class="item-subtitle" id="battery-info">—</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="item-icon"><span class="material-symbols-rounded">wifi</span></div>
+        <div class="item-text">
+          <div class="item-title">Сеть и язык</div>
+          <div class="item-subtitle" id="network-info">—</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="updateDeviceInfo()">
+      <span class="material-symbols-rounded" style="font-size: 18px;">refresh</span>
+      Обновить данные
+    </button>
+  </div>
+
+  <script>
+    function getOS() {
+      const ua = navigator.userAgent;
+      if (/android/i.test(ua)) return { name: "Android", icon: "smartphone" };
+      if (/iPad|iPhone|iPod/.test(ua)) return { name: "iOS / iPadOS", icon: "smartphone" };
+      if (/Win/i.test(ua)) return { name: "Windows", icon: "desktop_windows" };
+      if (/Mac/i.test(ua)) return { name: "macOS", icon: "laptop_mac" };
+      if (/Linux/i.test(ua)) return { name: "Linux", icon: "terminal" };
+      return { name: "Неизвестная ОС", icon: "devices" };
+    }
+
+    function getBrowser() {
+      const ua = navigator.userAgent;
+      if (ua.includes("YaBrowser")) return "Яндекс Браузер";
+      if (ua.includes("Edg")) return "Microsoft Edge";
+      if (ua.includes("OPR") || ua.includes("Opera")) return "Opera";
+      if (ua.includes("Chrome")) return "Google Chrome";
+      if (ua.includes("Safari")) return "Apple Safari";
+      if (ua.includes("Firefox")) return "Mozilla Firefox";
+      return "Веб-браузер";
+    }
+
+    async function updateDeviceInfo() {
+      // ОС и браузер
+      const os = getOS();
+      document.getElementById("os-name").textContent = os.name;
+      document.getElementById("device-type-icon").textContent = os.icon;
+      document.getElementById("browser-name").textContent = `${getBrowser()} • ${navigator.platform}`;
+
+      // Экран
+      const width = window.screen.width;
+      const height = window.screen.height;
+      const dpr = window.devicePixelRatio || 1;
+      document.getElementById("screen-info").textContent = `${width} × ${height} пикс. (Масштаб: ${dpr}x)`;
+
+      // Железо
+      const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} ядер` : "Ядра: н/д";
+      const ram = navigator.deviceMemory ? `~${navigator.deviceMemory} ГБ ОЗУ` : "ОЗУ: скрыто браузером";
+      document.getElementById("hardware-info").textContent = `${cores} • ${ram}`;
+
+      // Сеть и язык
+      const onlineStatus = navigator.onLine ? "В сети" : "Офлайн";
+      const conn = navigator.connection ? ` (${navigator.connection.effectiveType.toUpperCase()})` : "";
+      document.getElementById("network-info").textContent = `${onlineStatus}${conn} • Язык: ${navigator.language}`;
+
+      // Батарея (поддерживается в Chromium-браузерах)
+      if ('getBattery' in navigator) {
+        try {
+          const battery = await navigator.getBattery();
+          const level = Math.round(battery.level * 100);
+          const status = battery.charging ? "Заряжается" : "От батареи";
+          document.getElementById("battery-info").textContent = `${level}% • ${status}`;
+        } catch (e) {
+          document.getElementById("battery-info").textContent = "Недоступно";
+        }
+      } else {
+        document.getElementById("battery-info").textContent = "Не поддерживается браузером";
+      }
+    }
+
+    // Запуск при загрузке
+    updateDeviceInfo();
+    window.addEventListener('online', updateDeviceInfo);
+    window.addEventListener('offline', updateDeviceInfo);
+    
