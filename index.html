@@ -1,323 +1,721 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Об устройстве — Material You</title>
-  <!-- Шрифт Roboto и иконки Material Symbols -->
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link href="https://googleapis.com" rel="stylesheet">
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cmikuplus — Apps, UI Design & QueryWave</title>
+  <meta name="description" content="Портфолио разработчика cmikuplus: создание приложений, мобильный браузер QueryWave, UI/UX дизайн в стиле Material You 3 и вдохновение вселенной Vocaloid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Палитра Material Design 3 (Светлая тема по умолчанию) */
     :root {
-      --md-sys-color-background: #FEF7FF;
-      --md-sys-color-on-background: #1D1B20;
-      --md-sys-color-surface-container: #F3EDF7;
-      --md-sys-color-surface-container-high: #ECE6F0;
-      --md-sys-color-primary: #6750A4;
-      --md-sys-color-on-primary: #FFFFFF;
-      --md-sys-color-primary-container: #EADDFF;
-      --md-sys-color-on-primary-container: #21005D;
-      --md-sys-color-secondary-container: #E8DEF8;
-      --md-sys-color-on-secondary-container: #1D192B;
-      --md-sys-color-outline-variant: #CAC4D0;
-      --md-sys-color-on-surface-variant: #49454F;
-    }
+      /* Material You 3 Light Tonal Palette — Miku Cyan / Sky Blue Accent */
+      --md-sys-color-primary: #00677f;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #b5ebff;
+      --md-sys-color-on-primary-container: #001f28;
 
-    /* Темная тема Material Design 3 */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --md-sys-color-background: #141218;
-        --md-sys-color-on-background: #E6E0E9;
-        --md-sys-color-surface-container: #211F26;
-        --md-sys-color-surface-container-high: #2B2930;
-        --md-sys-color-primary: #D0BCFF;
-        --md-sys-color-on-primary: #381E72;
-        --md-sys-color-primary-container: #4F378B;
-        --md-sys-color-on-primary-container: #EADDFF;
-        --md-sys-color-secondary-container: #4A4458;
-        --md-sys-color-on-secondary-container: #E8DEF8;
-        --md-sys-color-outline-variant: #49454F;
-        --md-sys-color-on-surface-variant: #CAC4D0;
-      }
+      --md-sys-color-secondary: #4c626b;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #cfe6f1;
+      --md-sys-color-on-secondary-container: #071e26;
+
+      --md-sys-color-tertiary: #006875;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #a1efff;
+      --md-sys-color-on-tertiary-container: #001f24;
+
+      --md-sys-color-background: #f5fafe;
+      --md-sys-color-on-background: #171c1f;
+      --md-sys-color-surface: #f5fafe;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #eff4f8;
+      --md-sys-color-surface-container: #e9eff3;
+      --md-sys-color-surface-container-high: #e3e9ed;
+      --md-sys-color-surface-container-highest: #dde3e7;
+
+      --md-sys-color-outline: #70787d;
+      --md-sys-color-outline-variant: #c0c8cd;
+
+      /* Vocaloid Character Accents */
+      --miku-cyan: #39c5bb;
+      --rin-len-gold: #f5b800;
+      --luka-pink: #f48fb1;
+      --kaito-blue: #2979ff;
+      --meiko-red: #e53935;
+
+      /* M3 Shapes & Motion */
+      --shape-extra-large: 32px;
+      --shape-large: 24px;
+      --shape-medium: 16px;
+      --shape-full: 9999px;
+      --ease-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+      --ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Roboto', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--md-sys-color-background);
       color: var(--md-sys-color-on-background);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Ambient Top Glow */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(57, 197, 187, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(0, 103, 127, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(181, 235, 255, 0.35) 0%, transparent 55%);
+    }
+
+    /* Navigation Rail / Floating Top Pill (Material You 3) */
+    .top-nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
       display: flex;
       justify-content: center;
-      padding: 24px 16px;
-      min-height: 100vh;
+      padding: 0 16px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 600px;
+    .top-nav {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 1120px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--shape-full);
+      box-shadow: 0 8px 28px rgba(0, 65, 82, 0.06);
+      transition: transform 0.35s var(--ease-emphasized), box-shadow 0.35s var(--ease-emphasized);
     }
 
-    /* Заголовок (Large Top App Bar стиль) */
-    header {
-      padding: 16px 8px 8px;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 800;
+      font-size: 1.05rem;
     }
 
-    header h1 {
-      font-size: 32px;
-      font-weight: 400;
-      line-height: 40px;
-      letter-spacing: 0;
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--miku-cyan), var(--md-sys-color-primary));
+      box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+      animation: pulseDot 3s infinite ease-in-out;
     }
 
-    header p {
-      color: var(--md-sys-color-on-surface-variant);
-      font-size: 14px;
-      margin-top: 4px;
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
     }
 
-    /* Главная карточка с акцентом */
-    .hero-card {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--md-sys-color-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: var(--shape-full);
+      transition: background-color 0.25s var(--ease-standard), color 0.25s var(--ease-standard);
+    }
+
+    .nav-links a:hover {
       background-color: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
-      border-radius: 28px;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
     }
 
-    .hero-icon {
-      background-color: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      flex-shrink: 0;
-    }
-
-    .hero-info h2 {
-      font-size: 22px;
-      font-weight: 500;
-    }
-
-    .hero-info p {
-      font-size: 14px;
-      opacity: 0.85;
-      margin-top: 4px;
-    }
-
-    /* Группа настроек / характеристик (M3 Card) */
-    .card {
-      background-color: var(--md-sys-color-surface-container);
-      border-radius: 24px;
-      padding: 8px 16px;
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
       display: flex;
       flex-direction: column;
+      gap: 36px;
     }
 
-    .list-item {
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .m3-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--shape-extra-large);
+      border: 1px solid rgba(192, 200, 205, 0.55);
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 65, 82, 0.04);
+      transition: transform 0.4s var(--ease-emphasized), box-shadow 0.4s var(--ease-emphasized), border-color 0.3s ease;
+    }
+
+    .m3-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 103, 127, 0.09);
+      border-color: var(--miku-cyan);
+    }
+
+    .hero-main {
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(155deg, #ffffff 0%, #ebf9ff 100%);
+    }
+
+    .status-chip {
+      display: inline-flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px 4px;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 16px;
+      border-radius: var(--shape-full);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
-    .list-item:last-child {
-      border-bottom: none;
-    }
-
-    .item-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .item-text {
-      flex-grow: 1;
-    }
-
-    .item-title {
-      font-size: 16px;
-      font-weight: 500;
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
       color: var(--md-sys-color-on-background);
+      margin-top: 12px;
     }
 
-    .item-subtitle {
-      font-size: 14px;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-top: 2px;
+    .hero-title span {
+      background: linear-gradient(90deg, var(--md-sys-color-primary), var(--miku-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    /* Кнопка M3 Filled Button */
-    .btn {
-      background-color: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      border: none;
-      border-radius: 100px;
-      padding: 14px 24px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--md-sys-color-secondary);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-m3-filled, .btn-m3-tonal, .btn-m3-outlined {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: var(--shape-full);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.25s var(--ease-emphasized), box-shadow 0.25s var(--ease-emphasized), background-color 0.25s ease;
+    }
+
+    .btn-m3-filled {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      box-shadow: 0 6px 18px rgba(0, 103, 127, 0.22);
+    }
+
+    .btn-m3-filled:hover {
+      background-color: #005468;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 103, 127, 0.3);
+    }
+
+    .btn-m3-tonal {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .btn-m3-tonal:hover {
+      background-color: #9ce3ff;
+      transform: translateY(-2px);
+    }
+
+    .btn-m3-outlined {
+      background-color: transparent;
+      color: var(--md-sys-color-primary);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+    }
+
+    .btn-m3-outlined:hover {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    /* Visual Art Showcase Card */
+    .hero-art-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #dff6ff 0%, #ffffff 100%);
+    }
+
+    .art-frame {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: var(--shape-large);
+      overflow: hidden;
+      background: radial-gradient(circle at center, #c8f3ff, #e8f8fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.6s var(--ease-emphasized);
+    }
+
+    .hero-art-card:hover .art-frame img {
+      transform: scale(1.04);
+    }
+
+    .art-caption {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--shape-medium);
+      font-size: 0.88rem;
+      color: var(--md-sys-color-secondary);
+    }
+
+    .tag-pill {
+      padding: 4px 12px;
+      border-radius: var(--shape-full);
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--md-sys-color-primary);
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      color: var(--md-sys-color-on-background);
+    }
+
+    /* Featured Project: QueryWave */
+    .querywave-banner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, #e0f7ff 0%, #ffffff 55%, #eefaff 100%);
+      border: 1.5px solid rgba(57, 197, 187, 0.45);
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      align-self: flex-end;
-      transition: opacity 0.2s, transform 0.1s;
+      margin: 16px 0 22px;
     }
 
-    .btn:hover {
-      opacity: 0.92;
+    .m3-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .browser-preview-box {
+      background: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--shape-large);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 103, 127, 0.08);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--shape-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--md-sys-color-primary);
+      margin-bottom: 14px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .browser-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--miku-cyan);
+      opacity: 0.7;
+    }
+
+    .browser-screen {
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(160deg, var(--md-sys-color-primary-container) 0%, #f5fafe 100%);
+      text-align: center;
+    }
+
+    /* Vocaloid Lore & Art Gallery Grid */
+    .lore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .char-card {
+      padding: 22px;
+      border-radius: var(--shape-large);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.35s var(--ease-emphasized), box-shadow 0.35s var(--ease-emphasized);
+    }
+
+    .char-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 65, 82, 0.08);
+    }
+
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .char-code {
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: var(--shape-full);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .char-accent-bar {
+      height: 5px;
+      width: 48px;
+      border-radius: var(--shape-full);
+    }
+
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .gallery-item {
+      border-radius: var(--shape-large);
+      overflow: hidden;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s var(--ease-emphasized);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-meta {
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--md-sys-color-secondary);
+      background: var(--md-sys-color-surface-container-lowest);
+    }
+
+    /* Social Links & Communication Rules */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .social-card {
+      text-decoration: none;
+      color: inherit;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--shape-large);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.3s var(--ease-emphasized), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 14px 30px rgba(0, 103, 127, 0.1);
+    }
+
+    .social-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-platform {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--md-sys-color-on-background);
+    }
+
+    .social-handle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-primary-container);
+      padding: 4px 12px;
+      border-radius: var(--shape-full);
+    }
+
+    .social-note {
+      font-size: 0.93rem;
+      color: var(--md-sys-color-secondary);
+    }
+
+    .social-note.strict {
+      color: #7a271a;
+      background-color: #fef3f2;
+      border: 1px solid #fecdca;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .social-arrow {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Privacy Policy Section (Clean, Formal, Zero Emojis) */
+    .privacy-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--shape-extra-large);
+      padding: 36px;
+    }
+
+    .privacy-header {
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .privacy-header h2 {
+      font-size: 1.65rem;
+      color: var(--md-sys-color-on-background);
+      margin-bottom: 6px;
+    }
+
+    .privacy-updated {
+      font-size: 0.88rem;
+      color: var(--md-sys-color-secondary);
+      font-weight: 500;
+    }
+
+    .privacy-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .privacy-item {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--shape-medium);
+      padding: 20px;
+      border: 1px solid rgba(192, 200, 205, 0.6);
+    }
+
+    .privacy-item h3 {
+      font-size: 1.02rem;
+      color: var(--md-sys-color-primary);
+      margin-bottom: 8px;
+    }
+
+    .privacy-item p {
+      font-size: 0.92rem;
+      color: var(--md-sys-color-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 24px 16px 0;
+      color: var(--md-sys-color-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-emphasized), transform 0.65s var(--ease-emphasized);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .querywave-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .top-nav {
+        border-radius: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-backdrop"></div>
 
-  <div class="container">
-    <header>
-      <h1>Об устройстве</h1>
-      <p>Системная информация и параметры</p>
-    </header>
-
-    <!-- Верхняя акцентная карточка -->
-    <div class="hero-card">
-      <div class="hero-icon">
-        <span class="material-symbols-rounded" id="device-type-icon">devices</span>
+  <!-- Material You 3 Floating Top Bar -->
+  <div class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Основная навигация">
+      <a href="#top" class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>cmikuplus</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#querywave">QueryWave</a>
+        <a href="#vocaloid">Vocaloid Lore</a>
+        <a href="#links">Контакты</a>
+        <a href="#privacy">Privacy Policy</a>
       </div>
-      <div class="hero-info">
-        <h2 id="os-name">Определение ОС...</h2>
-        <p id="browser-name">Определение браузера...</p>
-      </div>
-    </div>
-
-    <!-- Карточка с деталями -->
-    <div class="card">
-      <div class="list-item">
-        <div class="item-icon"><span class="material-symbols-rounded">screenshot_monitor</span></div>
-        <div class="item-text">
-          <div class="item-title">Экран</div>
-          <div class="item-subtitle" id="screen-info">—</div>
-        </div>
-      </div>
-
-      <div class="list-item">
-        <div class="item-icon"><span class="material-symbols-rounded">memory</span></div>
-        <div class="item-text">
-          <div class="item-title">Процессор и память</div>
-          <div class="item-subtitle" id="hardware-info">—</div>
-        </div>
-      </div>
-
-      <div class="list-item">
-        <div class="item-icon"><span class="material-symbols-rounded">battery_charging_full</span></div>
-        <div class="item-text">
-          <div class="item-title">Батарея</div>
-          <div class="item-subtitle" id="battery-info">—</div>
-        </div>
-      </div>
-
-      <div class="list-item">
-        <div class="item-icon"><span class="material-symbols-rounded">wifi</span></div>
-        <div class="item-text">
-          <div class="item-title">Сеть и язык</div>
-          <div class="item-subtitle" id="network-info">—</div>
-        </div>
-      </div>
-    </div>
-
-    <button class="btn" onclick="updateDeviceInfo()">
-      <span class="material-symbols-rounded" style="font-size: 18px;">refresh</span>
-      Обновить данные
-    </button>
+    </nav>
   </div>
 
-  <script>
-    function getOS() {
-      const ua = navigator.userAgent;
-      if (/android/i.test(ua)) return { name: "Android", icon: "smartphone" };
-      if (/iPad|iPhone|iPod/.test(ua)) return { name: "iOS / iPadOS", icon: "smartphone" };
-      if (/Win/i.test(ua)) return { name: "Windows", icon: "desktop_windows" };
-      if (/Mac/i.test(ua)) return { name: "macOS", icon: "laptop_mac" };
-      if (/Linux/i.test(ua)) return { name: "Linux", icon: "terminal" };
-      return { name: "Неизвестная ОС", icon: "devices" };
-    }
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section id="about" class="hero-grid">
+      <div class="m3-card hero-main reveal">
+        <div>
+          <span class="status-chip">Material You 3 // Cyan Edition :)</span>
+          <h1 class="hero-title">
+            Создаю приложения, интерфейсы и <span>QueryWave</span> :D
+          </h1>
+          <p class="hero-desc" style="margin-top: 16px;">
+            Привет! Я <strong>cmikuplus</strong> — независимый разработчик приложений и энтузиаст чистого UI/UX-дизайна. Люблю проектировать удобные программы, продумывать анимации и собирать интерфейсы в стиле Material You 3 с небесно-голубыми акцентами. А ещё я обожаю вселенную Hatsune Miku и персонажей Vocaloid — они вдохновляют на яркую визуальную подачу и нестандартные идеи XD
+          </p>
+        </div>
 
-    function getBrowser() {
-      const ua = navigator.userAgent;
-      if (ua.includes("YaBrowser")) return "Яндекс Браузер";
-      if (ua.includes("Edg")) return "Microsoft Edge";
-      if (ua.includes("OPR") || ua.includes("Opera")) return "Opera";
-      if (ua.includes("Chrome")) return "Google Chrome";
-      if (ua.includes("Safari")) return "Apple Safari";
-      if (ua.includes("Firefox")) return "Mozilla Firefox";
-      return "Веб-браузер";
-    }
-
-    async function updateDeviceInfo() {
-      // ОС и браузер
-      const os = getOS();
-      document.getElementById("os-name").textContent = os.name;
-      document.getElementById("device-type-icon").textContent = os.icon;
-      document.getElementById("browser-name").textContent = `${getBrowser()} • ${navigator.platform}`;
-
-      // Экран
-      const width = window.screen.width;
-      const height = window.screen.height;
-      const dpr = window.devicePixelRatio || 1;
-      document.getElementById("screen-info").textContent = `${width} × ${height} пикс. (Масштаб: ${dpr}x)`;
-
-      // Железо
-      const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} ядер` : "Ядра: н/д";
-      const ram = navigator.deviceMemory ? `~${navigator.deviceMemory} ГБ ОЗУ` : "ОЗУ: скрыто браузером";
-      document.getElementById("hardware-info").textContent = `${cores} • ${ram}`;
-
-      // Сеть и язык
-      const onlineStatus = navigator.onLine ? "В сети" : "Офлайн";
-      const conn = navigator.connection ? ` (${navigator.connection.effectiveType.toUpperCase()})` : "";
-      document.getElementById("network-info").textContent = `${onlineStatus}${conn} • Язык: ${navigator.language}`;
-
-      // Батарея (поддерживается в Chromium-браузерах)
-      if ('getBattery' in navigator) {
-        try {
-          const battery = await navigator.getBattery();
-          const level = Math.round(battery.level * 100);
-          const status = battery.charging ? "Заряжается" : "От батареи";
-          document.getElementById("battery-info").textContent = `${level}% • ${status}`;
-        } catch (e) {
-          document.getElementById("battery-info").textContent = "Недоступно";
-        }
-      } else {
-        document.getElementById("battery-info").textContent = "Не поддерживается браузером";
-      }
-    }
-
-    // Запуск при загрузке
-    updateDeviceInfo();
-    window.addEventListener('online', updateDeviceInfo);
-    window.addEventListener('offline', updateDeviceInfo);
-    
+        <div class="hero-actions">
+          <a href="https://cmikuplus.github.io/querywave" target="_blank" rel="noopener noreferrer" class="btn-m3-filled">
+            Открыть сайт QueryWave ->
+          </a>
+          <a href="#links" class="btn-m3-tonal"
